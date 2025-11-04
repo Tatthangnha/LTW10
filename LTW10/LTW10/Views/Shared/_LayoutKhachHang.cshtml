@@ -1,0 +1,72 @@
+﻿@using LTW10.Models;
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+
+            </div>
+            <div class="col-6 text-center">
+                @{
+                    tbl_KhachHang khach = Session["kh"] as tbl_KhachHang;
+                    if (khach == null)
+                    {
+                        <a href="/Home/DangNhap"> Dang nhap |</a>
+                        <a href="#"> Dang ky</a>
+                    }
+                    else
+                    {
+                        <a href="/Home/DangXuat"> Dang xuat |</a>
+                    }
+                }
+
+                <a href="/Home/XemGioHang">
+                    <img src="~/Content/Images/cart.png" style="width:20px;height:20px;" />
+                    @{
+                        GioHang gh = Session["gh"] as GioHang;
+                        if (gh == null || gh.TongSLHang() == 0)
+                        {
+                            <span> (0) </span>
+                        }
+                        else
+                        {
+                            <span> (@gh.TongSLHang())</span>
+                        }
+                    }
+                </a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="nav">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"> Trang chu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"> Gioi thieu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"> Huong dan su </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link"> Lien he</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="row">
+                <div class="col">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

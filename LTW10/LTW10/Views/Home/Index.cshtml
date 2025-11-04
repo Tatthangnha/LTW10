@@ -1,0 +1,34 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+@using LTW10.Models;
+
+<div class="container">
+    <div class=" row">
+        <h2>Danh sach san pham</h2>
+    </div>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script type="text/javascript">
+        window.onload = function () {
+            alert('@TempData["SuccessMessage"]');
+        };
+        </script>
+    }
+    <div class="row">
+        @foreach (tbl_SanPham s in Model)
+        {
+            <div class="col-3">
+                <div class="card" style="width:16rem">
+                    <img src="~/Content/Images/@s.HinhAnh" alt="Alternate Text" style="width:100%;height:250px" class="card-img-top mt-2 w-75" />
+                    <div class="card-body">
+                        <h5 style="font-size:18px"class="card-title">@s.TenSP</h5>
+                        <h5 style="font-size:18px" class="card-title">@s.DonGia</h5>
+                        <a href="/Home/ThemMatHang/?msp=@s.MaSanPham"><img src="~/Content/Images/ChonMua.jpg" /></a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

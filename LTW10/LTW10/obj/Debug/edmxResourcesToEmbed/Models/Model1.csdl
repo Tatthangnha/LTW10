@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QLDonHangSachModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="tbl_ChiTiet">
+    <Key>
+      <PropertyRef Name="MaHD" />
+      <PropertyRef Name="MaSP" />
+    </Key>
+    <Property Name="MaHD" Type="Int32" Nullable="false" />
+    <Property Name="MaSP" Type="Int32" Nullable="false" />
+    <Property Name="SoLuong" Type="Int32" />
+    <NavigationProperty Name="tbl_HoaDon" Relationship="Self.FK_tbl_ChiTiet_tbl_HoaDon1" FromRole="tbl_ChiTiet" ToRole="tbl_HoaDon" />
+    <NavigationProperty Name="tbl_SanPham" Relationship="Self.FK_tbl_ChiTiet_tbl_SanPham" FromRole="tbl_ChiTiet" ToRole="tbl_SanPham" />
+    <NavigationProperty Name="tbl_SanPham1" Relationship="Self.FK_tbl_ChiTiet_tbl_SanPham1" FromRole="tbl_ChiTiet" ToRole="tbl_SanPham" />
+  </EntityType>
+  <EntityType Name="tbl_HoaDon">
+    <Key>
+      <PropertyRef Name="MaHoaDon" />
+    </Key>
+    <Property Name="MaHoaDon" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NgayHoaDon" Type="DateTime" Precision="0" />
+    <Property Name="MaKH" Type="Int32" />
+    <Property Name="NgayGiao" Type="DateTime" Precision="0" />
+    <Property Name="NgayThanhToan" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="tbl_ChiTiet" Relationship="Self.FK_tbl_ChiTiet_tbl_HoaDon1" FromRole="tbl_HoaDon" ToRole="tbl_ChiTiet" />
+    <NavigationProperty Name="tbl_KhachHang" Relationship="Self.FK_tbl_HoaDon_tbl_KhachHang" FromRole="tbl_HoaDon" ToRole="tbl_KhachHang" />
+  </EntityType>
+  <EntityType Name="tbl_KhachHang">
+    <Key>
+      <PropertyRef Name="MaKhachHang" />
+    </Key>
+    <Property Name="MaKhachHang" Type="Int32" Nullable="false" />
+    <Property Name="TenKH" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MatKhau" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="tbl_HoaDon" Relationship="Self.FK_tbl_HoaDon_tbl_KhachHang" FromRole="tbl_KhachHang" ToRole="tbl_HoaDon" />
+  </EntityType>
+  <EntityType Name="tbl_SanPham">
+    <Key>
+      <PropertyRef Name="MaSanPham" />
+    </Key>
+    <Property Name="MaSanPham" Type="Int32" Nullable="false" />
+    <Property Name="TenSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DonGia" Type="Decimal" Precision="18" Scale="0" />
+    <Property Name="HinhAnh" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SoLuongTon" Type="Int32" />
+    <NavigationProperty Name="tbl_ChiTiet" Relationship="Self.FK_tbl_ChiTiet_tbl_SanPham" FromRole="tbl_SanPham" ToRole="tbl_ChiTiet" />
+    <NavigationProperty Name="tbl_ChiTiet1" Relationship="Self.FK_tbl_ChiTiet_tbl_SanPham1" FromRole="tbl_SanPham" ToRole="tbl_ChiTiet" />
+  </EntityType>
+  <Association Name="FK_tbl_ChiTiet_tbl_HoaDon1">
+    <End Role="tbl_HoaDon" Type="Self.tbl_HoaDon" Multiplicity="1" />
+    <End Role="tbl_ChiTiet" Type="Self.tbl_ChiTiet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_HoaDon">
+        <PropertyRef Name="MaHoaDon" />
+      </Principal>
+      <Dependent Role="tbl_ChiTiet">
+        <PropertyRef Name="MaHD" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_tbl_ChiTiet_tbl_SanPham">
+    <End Role="tbl_SanPham" Type="Self.tbl_SanPham" Multiplicity="1" />
+    <End Role="tbl_ChiTiet" Type="Self.tbl_ChiTiet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_SanPham">
+        <PropertyRef Name="MaSanPham" />
+      </Principal>
+      <Dependent Role="tbl_ChiTiet">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_tbl_ChiTiet_tbl_SanPham1">
+    <End Role="tbl_SanPham" Type="Self.tbl_SanPham" Multiplicity="1" />
+    <End Role="tbl_ChiTiet" Type="Self.tbl_ChiTiet" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_SanPham">
+        <PropertyRef Name="MaSanPham" />
+      </Principal>
+      <Dependent Role="tbl_ChiTiet">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_tbl_HoaDon_tbl_KhachHang">
+    <End Role="tbl_KhachHang" Type="Self.tbl_KhachHang" Multiplicity="0..1" />
+    <End Role="tbl_HoaDon" Type="Self.tbl_HoaDon" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="tbl_KhachHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Principal>
+      <Dependent Role="tbl_HoaDon">
+        <PropertyRef Name="MaKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QLDonHangSachEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="tbl_ChiTiet" EntityType="Self.tbl_ChiTiet" />
+    <EntitySet Name="tbl_HoaDon" EntityType="Self.tbl_HoaDon" />
+    <EntitySet Name="tbl_KhachHang" EntityType="Self.tbl_KhachHang" />
+    <EntitySet Name="tbl_SanPham" EntityType="Self.tbl_SanPham" />
+    <AssociationSet Name="FK_tbl_ChiTiet_tbl_HoaDon1" Association="Self.FK_tbl_ChiTiet_tbl_HoaDon1">
+      <End Role="tbl_HoaDon" EntitySet="tbl_HoaDon" />
+      <End Role="tbl_ChiTiet" EntitySet="tbl_ChiTiet" />
+    </AssociationSet>
+    <AssociationSet Name="FK_tbl_ChiTiet_tbl_SanPham" Association="Self.FK_tbl_ChiTiet_tbl_SanPham">
+      <End Role="tbl_SanPham" EntitySet="tbl_SanPham" />
+      <End Role="tbl_ChiTiet" EntitySet="tbl_ChiTiet" />
+    </AssociationSet>
+    <AssociationSet Name="FK_tbl_ChiTiet_tbl_SanPham1" Association="Self.FK_tbl_ChiTiet_tbl_SanPham1">
+      <End Role="tbl_SanPham" EntitySet="tbl_SanPham" />
+      <End Role="tbl_ChiTiet" EntitySet="tbl_ChiTiet" />
+    </AssociationSet>
+    <AssociationSet Name="FK_tbl_HoaDon_tbl_KhachHang" Association="Self.FK_tbl_HoaDon_tbl_KhachHang">
+      <End Role="tbl_KhachHang" EntitySet="tbl_KhachHang" />
+      <End Role="tbl_HoaDon" EntitySet="tbl_HoaDon" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

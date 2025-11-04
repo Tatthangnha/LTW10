@@ -1,0 +1,86 @@
+﻿@{
+    ViewBag.Title = "XemGioHang";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+@using LTW10.Models;
+@model GioHang
+<h2 class="w-100">Xem Gio Hang</h2>
+@if(Model==null){
+    <p>Gio hang rong !!!!</p>
+    <br />
+ <a href="@Url.Action("Index", "Home")" class="btn btn-secondary ms-3">
+           Tro ve trang chu
+        </a>
+}
+else
+{
+    <form action="/Home/LuuDonHang"method="post">
+        @{tbl_KhachHang khach = Session["kh"] as tbl_KhachHang;
+          if (khach != null)
+          {
+              <div>
+                  <table>
+                      <tr>
+                          <td>Ho ten: @khach.TenKH</td>
+                          <td>So dien thoai: @khach.SoDienThoai</td>
+                          <td></td>
+                      </tr>
+                      <tr>
+                          <td> Ngay dat hang: @DateTime.Now.ToShortDateString()</td>
+                          <td>
+                              Ngay hen giao:
+                              <input type="date" name="txtNgayHenGiao" />
+                          </td>
+                      </tr>
+                      @*<tr>
+                          <td> </td>
+                          <td> <input type="submit" value="Dong y dat hang" /></td>
+                      </tr>*@
+                  </table>
+              </div>
+          }
+            
+        }
+        <h2>Thong tin gio hang da chon</h2>
+        <table class="table">
+            <tr>
+                <td> Ma sach</td>
+                <td> Ten sach</td>
+                <td> Anh</td>
+                <td> So luong</td>
+                <td> Don gia</td>
+                <td> Thanh tien</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+
+            @foreach (CardItem item in Model.lst)
+            {
+              <tr>
+                <td> @item.iMaSach</td>
+                <td> @item.sTenSach</td>
+                <td> @item.sAnhBia</td>
+                <td> @item.iSoLuong</td>
+                <td> @item.dDonGia</td>
+                <td> @item.ThanhTien</td>
+                <td> <a href="#"> Chi tiet sach </a></td>
+                <td> <a href="#"> Xoa </a></td>
+                <td> <a href="#" class="btn btn-secondary" > Sua </a></td>
+            </tr>
+            }
+            <tr>
+                <td colspan="3"> Tong tien</td>
+                <td> @Model.TongThanhTien()</td>
+            </tr>
+        </table>
+        <a href="@Url.Action("XoaGioHang", "Home")" class="btn btn-danger ms-3">
+            Xoa toan bo gio hang
+        </a>
+        <input type="submit" value="Dong y dat hang" />
+
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary ms-3">
+           Tro ve trang chu
+        </a>
+    </form>
+}

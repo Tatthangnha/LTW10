@@ -1,0 +1,12 @@
+﻿@{
+    ViewBag.Title = "XoaGioHang";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+<h2>XoaGioHang</h2>
+<a href="@Url.Action("XoaGioHang", "Home")" class="btn btn-danger">
+    Xóa toàn bộ giỏ hàng
+</a>
+<form action="@Url.Action("XoaGioHang", "Home")" method="post">
+    <button type="submit" class="btn btn-danger">Xóa toàn bộ giỏ hàng</button>
+</form>

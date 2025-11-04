@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "DangNhap";
+    Layout = "~/Views/Shared/_LayoutKhachHang.cshtml";
+}
+
+
+@using LTW10.Models;
+
+<form action="/Home/DangNhap" method="post">
+    <h2>DangNhap</h2>
+    <div class="form-group">
+        <input type="text" name="txtName" placeholder="Ten khach hang" class="form-control" />
+        <input type="password" name="txtPass" class="form-control mt-3" />
+        <input type="submit" value="Dang nhap" class="mt-3" />
+    </div>
+</form>
+
